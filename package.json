@@ -3,7 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "typecheck": "vue-tsc --noEmit" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "test:duel": "node --experimental-strip-types --loader ./scripts/ts-loader.mjs scripts/test-duel.ts",
+    "test:stress": "node --experimental-strip-types --loader ./scripts/ts-loader.mjs scripts/stress-duel.ts",
+    "test:ssr": "vite build --config scripts/vite.ssr.config.ts --outDir node_modules/.cache/ssr --ssr scripts/ssr-smoke.ts && node node_modules/.cache/ssr/ssr-smoke.js"
+  },
   "dependencies": {
     "@fontsource/space-mono": "^5.2.8",
     "lucide-vue-next": "^0.511.0",
